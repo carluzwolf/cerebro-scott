@@ -101,7 +101,9 @@
     // Dono primeiro, depois admins, depois por humor (maior primeiro).
     var rank = { dono: 0, admin: 1, member: 2 }
     out.sort(function (a, b) {
-      var r = (rank[a.role] || 2) - (rank[b.role] || 2)
+      var ra = rank[a.role]; if (ra === undefined) ra = 2
+      var rb = rank[b.role]; if (rb === undefined) rb = 2
+      var r = ra - rb
       if (r !== 0) return r
       return b.mood - a.mood
     })
