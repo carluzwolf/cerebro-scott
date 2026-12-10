@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🧠 Cérebro do Scott</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1>🧠 Cérebro do Scott</h1>
+    <p class="sub">Quem ele conhece, o que ele sabe e como ele trata cada pessoa — ao vivo, da memória dele.</p>
+    <div class="status-row">
+      <span id="statusPill" class="pill loading">Conectando…</span>
+      <span id="updatedAt" class="updated"></span>
+      <button id="refreshBtn" type="button">↻ Atualizar</button>
+    </div>
+    <p class="readonly">🔒 Só leitura — nada aqui muda o Scott. Os dados vêm da memória dele no Firebase e atualizam sozinhos.</p>
+  </div>
+</header>
+
+<main>
+  <section id="stats" class="stats" aria-label="Resumo">
+    <div class="stat"><b id="statPeople">–</b><span>pessoas</span></div>
+    <div class="stat"><b id="statAdmins">–</b><span>admins</span></div>
+    <div class="stat"><b id="statFacts">–</b><span>fatos guardados</span></div>
+    <div class="stat"><b id="statMood">–</b><span>humor médio</span></div>
+  </section>
+
+  <section class="favorites" id="favorites" hidden>
+    <h2>💙 Favoritos</h2>
+    <p id="favLine"></p>
+    <p id="secondFavLine" class="muted"></p>
+  </section>
+
+  <section class="people">
+    <div class="people-head">
+      <h2>👥 Pessoas</h2>
+      <input id="search" type="search" placeholder="Buscar por nome…" autocomplete="off">
+    </div>
+    <p id="emptyMsg" class="muted" hidden>Nenhuma pessoa encontrada com esse nome.</p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="state">
+    <h2>⚙️ Estado do bot</h2>
+    <div id="stateBox" class="state-box">Carregando…</div>
+  </section>
+
+  <p class="privacy">⚠️ Este link é público — quem tiver o endereço vê a memória do Scott. Não compartilhe o link com ninguém.</p>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button id="modalClose" class="modal-close" type="button" aria-label="Fechar">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
